@@ -1,5 +1,9 @@
 ## 0.2.35
 
+## 0.2.36
+
+- Fix: `updateRates()` больше не глотает ошибки курсов валют — сбой логируется через `ctx.logger.warn`, preflight снова зелёный (Fixes: #176).
+
 ### Lockfile, Prepublish Audit, Deploy Script, and Code Hygiene (#173, #174)
 
 - **Lockfile & Dependency Vulnerability Audit (#173)**:
