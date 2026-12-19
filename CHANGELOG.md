@@ -1,4 +1,24 @@
+## 0.2.40 (2026-12-19)
+
+- DSH 0.3 Desktop (#184): settings routes and updater accept the admitted owner Peer; connection.admit is supported and legacy requestRejection paths remain.
+- DSH 0.3 (#185): loopback /health route declares auth anonymous and accepts plain loopback probes.
+- Hygiene (#186): replaced 47 silent error-suppression sites with debug/noteSuppressed logging.
+
+## 0.2.39 (2026-12-13)
+
+- Fix: проверка доверия выбирает гейт по факту наличия метода у сервиса соединения — `requestRejection` (0.2.x) или `isTrustedRequest` (0.3.x, где `requestRejection` удалён). На rc1 удалённый клиент с доверенным источником получает доступ к маршрутам настроек вместо молчаливого 401; при отсутствии обоих гейтов остаётся loopback-only с однократным предупреждением (Fixes: #181).
+- Feat: `/health` возвращает `authGate` (`session` | `source` | `none`), чтобы деградация была видна без разбора логов (Fixes: #181).
+- Fix: `docs/design/DESIGN.md` больше не обещает файлы `src/client/*.js` < 500 строк — записан фактический лимит 1100 и реальные размеры; инвариант закреплён тестом `test/client-size-invariant.test.js` (Fixes: #182).
+- Tests: `test/auth-gate.test.js` — матрица «loopback / LAN с сессией / LAN с доверенным источником / сервиса нет».
+
 ## 0.2.35
+## 0.2.38 (2026-12-12)
+
+- Fix:  теперь покрывает предрелизы 0.3 явно (`>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0`). Прежний диапазон не включал `0.3.0-rc.1` по правилам semver для prerelease, из-за чего загрузчик dsh 0.3.0-rc.1 отсекал бандл.
+
+## 0.2.37
+
+- Compat: диапазоны совместимости с ядром расширены до `>=0.2.1-rc.2 <0.4.0-0` / пиры `>=0.3.0-alpha.1 <0.4.0-0`; тест схемы разворачивает volatile-значения новых cordis.
 
 ## 0.2.36
 
